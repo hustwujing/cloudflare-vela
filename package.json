@@ -1,0 +1,35 @@
+{
+  "name": "vela",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.22.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tests/browser",
+    "build": "npm --prefix web run build && vite build",
+    "test:browser": "playwright test",
+    "test:live:guards": "node --test tests/live/policy.test.mjs tests/live/dag/guards.test.mjs",
+    "check": "npm run typecheck && npm --prefix container run typecheck && npm test && node --test tests/capacity/control.test.mjs tests/release/dag-canary.test.mjs && npm --prefix container test && npm --prefix web test && npm run build && node scripts/check-release.mjs && npm run test:browser",
+    "deploy:dry": "npm run build && node scripts/check-release.mjs && cf deploy --dry-run --prebuilt",
+    "canary": "node scripts/canary.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@playwright/test": "1.58.2",
+    "@types/node": "24.19.5",
+    "cf": "1.4.0",
+    "miniflare": "5.20261217.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vitest": "4.1.12",
+    "ws": "8.23.1"
+  }
+}

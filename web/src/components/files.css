@@ -1,0 +1,260 @@
+.dock .file-tool {
+  padding: 9px;
+  color: var(--sea);
+}
+.file-tool + .file-tool {
+  margin-left: -12px;
+}
+.dock form.drop-active {
+  background: #f1fbf7;
+  outline: 2px dashed var(--sea);
+}
+.drop-active textarea {
+  background: transparent;
+}
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
+  gap: 7px;
+}
+.history-files {
+  margin: 10px 0 0 auto;
+  width: min(100%, 590px);
+}
+.file-tray {
+  max-height: min(145px, 20dvh);
+  overflow: auto;
+}
+.file-note {
+  font-size: 12px;
+  margin: 8px 0 12px;
+}
+.file-card,
+.file-heading,
+.file-main,
+.pdf-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.file-card {
+  background: #f7faf9;
+  color: #23483f;
+  border: 1px solid #dbe9e4;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 0;
+}
+article > .file-card,
+.dag-detail > .file-card {
+  margin-top: 10px;
+  max-width: 360px;
+}
+.file-card :is(button, a),
+.file-heading :is(a, button) {
+  margin: 0;
+  border: 0;
+  background: none;
+  padding: 9px;
+  color: var(--sea);
+  flex-shrink: 0;
+}
+.file-card :is(button, a):hover,
+.file-heading :is(a, button):hover {
+  background: #e3f1ec;
+}
+.file-card .file-main {
+  text-align: left;
+  color: inherit;
+  gap: 10px;
+  flex: 1;
+  padding: 5px 7px;
+}
+.file-main span {
+  min-width: 0;
+  flex: 1;
+}
+.file-main svg {
+  color: var(--sea);
+  width: 21px;
+  height: 21px;
+}
+.file-main b,
+.file-heading strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 550;
+  font-size: 14px;
+}
+.file-main small {
+  font-size: 12px;
+  display: block;
+  text-align: left;
+  margin: 0;
+}
+.file-main progress {
+  display: block;
+  height: 5px;
+  width: 100%;
+  accent-color: var(--sea);
+}
+.file-dialog {
+  color: inherit;
+  padding: 12px 18px;
+  width: min(740px, 94vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 22px 80px #0e271b22;
+}
+.file-dialog::backdrop {
+  background: #0e251f70;
+}
+.file-heading {
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.file-library {
+  display: grid;
+  gap: 8px;
+  max-height: 62dvh;
+  overflow: auto;
+  margin: 15px 0;
+}
+.file-preview {
+  max-height: 68dvh;
+  overflow: auto;
+  border-radius: 10px;
+  padding: 14px;
+  background: #f4f7f6;
+}
+.file-preview pre {
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 8;
+}
+.file-preview table {
+  margin: 10px 0;
+  border-collapse: collapse;
+  background: white;
+  font-size: 14px;
+}
+.file-preview td {
+  min-width: 90px;
+  padding: 7px 12px;
+  border: 1px solid #d8e6e1;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.file-preview tr:first-child {
+  background: #e2efea;
+}
+.file-preview :is(img, video, audio, canvas) {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+  max-height: 60dvh;
+  object-fit: contain;
+}
+.file-preview audio {
+  width: 100%;
+}
+.pdf-nav {
+  justify-content: center;
+  padding-top: 8px;
+}
+@media (max-width: 720px) {
+  .dock .shortcut {
+    display: none;
+  }
+  .dock .primary {
+    margin-left: auto;
+  }
+  .file-dialog {
+    padding: 8px 12px;
+  }
+  .file-library .file-card button {
+    padding: 7px;
+  }
+}
+@media (max-height: 560px) {
+  .dock {
+    max-height: 65dvh;
+    overflow: auto;
+  }
+}
+.project-choice {
+  margin: 12px 0;
+}
+.project-choice button {
+  transition: none;
+}
+.project-choice button[aria-pressed="true"] {
+  background: #e4f5f1;
+  color: var(--sea);
+}
+.project-query,
+.project-row {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.project-row {
+  text-align: left;
+  color: var(--sea);
+}
+.project-row span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.project-row b {
+  display: block;
+  color: #184051;
+  font-weight: 550;
+}
+.file-main .file-version {
+  color: var(--sea);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.deliverables {
+  margin-top: 10px;
+}
+.file-main .file-thumbnail {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 0 0 58px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #dfeeea;
+}
+.file-thumbnail:has(video)::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-block: 7px solid transparent;
+  border-left: 11px solid white;
+  filter: drop-shadow(0 1px 3px #122b34cc);
+}
+.file-thumbnail :is(img, video) {
+  width: 58px;
+  height: 50px;
+  object-fit: cover;
+  pointer-events: none;
+}
+@container (max-width: 500px) {
+  .dock footer .model-label {
+    max-width: 25cqw;
+  }
+}

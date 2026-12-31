@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "allowJs": true, "types": ["node"], "lib": ["DOM", "ES2024"] },
+  "include": ["*.ts"],
+  "exclude": []
+}
